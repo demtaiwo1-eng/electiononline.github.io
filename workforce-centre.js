@@ -10,8 +10,8 @@
     ['STEM — Engineering Room','demtaiwo1-eng/stem.github.io','Mobile & Offline Systems Engineer','Audio & education'],
     ['Sarafadeen Alli — backend','demtaiwo1-eng/sharafadeenalli','Data & Intelligence Engineer','Civic intelligence'],
     ['Sarafadeen Alli — dashboard','demtaiwo1-eng/sharafadeenalli.github.io','Principal Product UI/UX Designer','Civic intelligence'],
-    ['Bimbo Adek anmbi — platform','demtaiwo1-eng/bimboadekanmbi','Principal Full-Stack Engineer','Business websites'],
-    ['Bimbo Adek anmbi — public site','demtaiwo1-eng/bimboadekanmbi.github.io','Principal Product UI/UX Designer','Business websites'],
+    ['Bimbo Adekanmbi — platform','demtaiwo1-eng/bimboadekanmbi','Principal Full-Stack Engineer','Business websites'],
+    ['Bimbo Adekanmbi — public site','demtaiwo1-eng/bimboadekanmbi.github.io','Principal Product UI/UX Designer','Business websites'],
     ['DonFedRep — application','demtaiwo1-eng/donfedrep','Principal Full-Stack Engineer','Civic services'],
     ['DonFedRep — public site','demtaiwo1-eng/donfedrep.github.io','Accessibility & Frontend Engineer','Civic services'],
     ['MacJohnzon Holiday Travels','demtaiwo1-eng/macjohnzonholidaytravels','Booking & Integration Engineer','Travel'],
@@ -48,7 +48,28 @@
   nav.appendChild(button);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const repoUrl = repo => 'https://github.com/' + repo;
-  const issueUrl = repo => repoUrl(repo) + '/issues?q=is%3Aissue+AI+Workforce';
+  const assignmentIssues = {
+    'demtaiwo1-eng/Winning-game-': 'https://github.com/demtaiwo1-eng/Winning-game-/issues/272',
+    'demtaiwo1-eng/massescoalitionfornigeria.github.io': 'https://github.com/demtaiwo1-eng/massescoalitionfornigeria.github.io/issues/1',
+    'demtaiwo1-eng/masses-coalition-of-nigeria-news': 'https://github.com/demtaiwo1-eng/masses-coalition-of-nigeria-news/issues/1',
+    'demtaiwo1-eng/massescoalitionfornigeria': 'https://github.com/demtaiwo1-eng/massescoalitionfornigeria/issues/2',
+    'demtaiwo1-eng/Stem': 'https://github.com/demtaiwo1-eng/Stem/issues/6',
+    'demtaiwo1-eng/amalaandpalmwinefestival.github.io': 'https://github.com/demtaiwo1-eng/amalaandpalmwinefestival.github.io/issues/1',
+    'demtaiwo1-eng/stem.github.io': 'https://github.com/demtaiwo1-eng/stem.github.io/issues/5',
+    'demtaiwo1-eng/sharafadeenalli': 'https://github.com/demtaiwo1-eng/sharafadeenalli/issues/50',
+    'demtaiwo1-eng/sharafadeenalli.github.io': 'https://github.com/demtaiwo1-eng/sharafadeenalli.github.io/issues/37',
+    'demtaiwo1-eng/bimboadekanmbi': 'https://github.com/demtaiwo1-eng/bimboadekanmbi/issues/1',
+    'demtaiwo1-eng/bimboadekanmbi.github.io': 'https://github.com/demtaiwo1-eng/bimboadekanmbi.github.io/issues/2',
+    'demtaiwo1-eng/donfedrep': 'https://github.com/demtaiwo1-eng/donfedrep/issues/1',
+    'demtaiwo1-eng/donfedrep.github.io': 'https://github.com/demtaiwo1-eng/donfedrep.github.io/issues/1',
+    'demtaiwo1-eng/macjohnzonholidaytravels': 'https://github.com/demtaiwo1-eng/macjohnzonholidaytravels/issues/1',
+    'demtaiwo1-eng/electiononline': 'https://github.com/demtaiwo1-eng/electiononline/issues/1',
+    'demtaiwo1-eng/electiononline.github.io': 'https://github.com/demtaiwo1-eng/electiononline.github.io/issues/1',
+    'demtaiwo1-eng/igbajopolytechnicsannex': 'https://github.com/demtaiwo1-eng/igbajopolytechnicsannex/issues/1',
+    'demtaiwo1-eng/igbajopolytechnicsannex.github.io': 'https://github.com/demtaiwo1-eng/igbajopolytechnicsannex.github.io/issues/1',
+    'boatswaingroup/boatswaingroup.github.io': 'https://github.com/boatswaingroup/boatswaingroup.github.io/issues/30'
+  };
+  const issueUrl = repo => assignmentIssues[repo] || (repoUrl(repo) + '/issues');
   function renderTab(tab) {
     if (tab === 'AI team') {
       return '<section class="wf-panel"><h3>12 specialist AI role profiles</h3><p class="wf-muted">Senior-practice benchmarks, not fabricated human CVs. The execution runtime is not yet connected.</p><div class="wf-grid">' + agents.map(a => '<article class="wf-card"><span class="wf-chip">' + esc(a[2]) + '</span><h4>' + esc(a[0]) + '</h4><p>' + esc(a[1]) + '</p><span class="wf-chip">ROLE PROFILE · RUNTIME PENDING</span></article>').join('') + '</div></section>';
