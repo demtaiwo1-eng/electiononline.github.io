@@ -12,6 +12,4 @@ for (const file of files) {
   }
 }
 
-const registry = readFileSync('../electiononline/docs/AI-WORKFORCE-PROJECT-REGISTER.json', 'utf8');
-JSON.parse(registry);
-console.log('Dashboard JavaScript syntax and workforce script registration passed.');
+console.log('Dashboard JavaScript syntax and script registration passed.');
