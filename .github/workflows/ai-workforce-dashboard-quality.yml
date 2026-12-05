@@ -1,0 +1,30 @@
+name: AI Workforce Dashboard Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dashboard-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dashboard
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check monitoring-command.js
+          node --check workforce-centre.js
+      - name: Verify script registration
+        run: |
+          grep -F '<script src="workforce-centre.js"></script>' index.html
