@@ -27,4 +27,4 @@ jobs:
           node --check workforce-centre.js
       - name: Verify script registration
         run: |
-          grep -F '<script src="workforce-centre.js"></script>' index.html
+          node scripts/verify-dashboard.mjs
